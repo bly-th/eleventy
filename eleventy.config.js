@@ -10,6 +10,12 @@ import markdownFilter from "./src/filters/markdown.js";
 import imageShortcode from "./src/shortcodes/image.js";
 
 export default async function (eleventyConfig) {
+  // Add env
+  eleventyConfig.addGlobalData("env", {
+    SITE_NAME: process.env.SITE_NAME,
+    URL: process.env.URL,
+  });
+  
   // Add plugins
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
   eleventyConfig.addPlugin(pluginRss);

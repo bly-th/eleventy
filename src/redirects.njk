@@ -1,0 +1,12 @@
+---
+permalink: /_redirects
+eleventyExcludeFromCollections: true
+---
+{%- set siteName = env.SITE_NAME -%}
+{%- set primary = env.URL -%}
+{%- if siteName and primary and not (".netlify.app" in primary) %}
+https://{{ siteName }}.netlify.app/*  {{ primary }}/:splat  301!
+http://{{ siteName }}.netlify.app/*   {{ primary }}/:splat  301!
+{%- endif %}
+
+{# Site redirects #}
